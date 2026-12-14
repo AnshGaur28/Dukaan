@@ -1,67 +1,86 @@
-# E-dukaan: Uni-Vendor Product Selling Web App
+# E-dukaan
 
-E-dukaan is a uni-vendor product selling web application designed to provide a seamless platform for vendors to sell their products online. With E-dukaan, vendors can easily manage their inventory, showcase their products, and process orders, while customers can browse through a wide range of products and make purchases conveniently.
+[![CI](https://github.com/AnshGaur28/E-dukaan/actions/workflows/ci.yml/badge.svg)](https://github.com/AnshGaur28/E-dukaan/actions/workflows/ci.yml)
 
-## Features (For testing or review purposes only Men's Kurtas are available)
-  
-- **Product Management**: Vendors can add, edit, and remove products, including details such as name, description, price, and images.
+An online clothes shop with a customer website, an admin panel and a REST API. Live: https://e-dukaan-bice.vercel.app
 
-- **Order Processing**: Vendors can view incoming orders, mark orders as processed, and update order status to keep customers informed.
+![Home page](docs/images/home.png)
 
-- **Customer Interface**: Customers can browse through the product catalog, search for specific items, add products to their cart, and proceed to checkout.
+| Product | Admin panel |
+| --- | --- |
+| ![Product page](docs/images/product.png) | ![Admin overview](docs/images/admin.png) |
 
-- **User Authentication**: Secure user authentication system for both vendors and customers, ensuring data privacy and account security.
+## What it does
 
-## Installation
+**Customers** search and filter products, fill a cart before they have an account, log in with email, Google or X, pay on delivery or online with Razorpay, follow their order, cancel it, and review what they received. Order news arrives live on the page and by email.
 
-To run E-dukaan locally, follow these steps:
+**The shop team** sees sales and stock at a glance, prepares and ships orders, manages products and photos, blocks accounts, and can look up who changed what.
 
-1. Clone the repository:
+## How it is built
 
-   ```
-   git clone git@github.com:AnshGaur28/E-dukaan.git
-   ```
+| Part | Technology |
+| --- | --- |
+| Website | React 19, React Router, Redux Toolkit (RTK Query), Tailwind CSS, Vite |
+| API | Node.js, Express 5, Mongoose, Zod |
+| Data | MongoDB (replica set, for transactions and change streams) |
+| Cloud | CloudFront, S3, ECS Fargate, SQS, Lambda, SES, Secrets Manager, with Terraform |
+| Quality | node:test, Vitest, ESLint, GitHub Actions |
 
-2. Install dependencies:
+Start with [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). The reasons behind the bigger choices are in [docs/adr](docs/adr), all changes in [CHANGELOG.md](CHANGELOG.md).
 
-   ```
-   npm install
-   ```
+```
+E-dukaan backend/    API, background jobs, email Lambda, tests
+E-Dukaan frontend/   Website and admin panel
+infra/               Terraform for AWS
+docs/                Architecture and decisions
+```
 
-3. Configure environment variables:
+## Run it
 
-   Create a `.env` file in the root directory and specify the necessary environment variables, such as database connection details and API keys.
+**Everything with Docker**, on http://localhost:8080 and with sample products:
 
-4. Start the development server:
+```bash
+docker compose up --build
+```
 
-   ```
-   npm start
-   ```
+Create an account in the shop, then make yourself an admin. The panel is at `/admin`.
 
-6. Access the application:
+```bash
+docker compose exec api node scripts/makeAdmin.js you@example.com
+```
 
-   Open your web browser and visit https://e-dukaan-bice.vercel.app/ to access the E-dukaan application.
+**For development** you need Node.js 22 or newer and a MongoDB replica set, for example `docker compose up mongo`.
 
-## Technologies Used
+```bash
+cd "E-dukaan backend"
+cp .env.example .env   # Fill in JWT_SECRET. With the Docker database, set
+                       # MONGO_URI=mongodb://127.0.0.1:27017/e-dukaan?directConnection=true
+npm install
+npm run migrate && npm run seed
+npm run dev            # http://localhost:5454
+```
 
-- **Frontend**: React.js, Redux, HTML, CSS , tailwind
-- **Backend**: Node.js, Express.js, MongoDB
-- **Authentication**: JSON Web Tokens (JWT)
-- **Payment Integration**: (Razorpay)
-- **Deployment**: (Frontend - Vercel  , Backend - Render , Database -  Mongoose Atlas ) 
+```bash
+cd "E-Dukaan frontend"
+npm install
+npm run dev            # http://localhost:5173
+```
 
-## Contributing
+Google, X, Razorpay and AWS are optional. [.env.example](E-dukaan%20backend/.env.example) explains every setting. Without them the buttons are hidden, customers pay on delivery, emails are written to the log and photos are stored on disk.
 
-We welcome contributions from the community! If you'd like to contribute to E-dukaan, please follow these guidelines:
+## Test it
 
-1. Fork the repository and create a new branch for your feature or bug fix.
-2. Make your changes and ensure that the code follows the project's coding standards.
-3. Write tests to cover your changes, if applicable.
-4. Submit a pull request detailing your changes and explaining their purpose.
+```bash
+npm run lint && npm test   # In the backend and in the frontend folder
+```
 
+The backend tests start a real MongoDB and stand-ins for Razorpay, Google and X, so they need no account anywhere.
+
+## Deploy it
+
+- **AWS:** [infra/README.md](infra/README.md) sets everything up once. After that, the *Deploy* workflow in GitHub Actions releases a new version.
+- **Render and Vercel:** the API runs on Render and the website on Vercel, which forwards `/api` and `/media` to the API ([vercel.json](E-Dukaan%20frontend/vercel.json)). Run `npm run migrate` before a new version starts. Photos need an S3 bucket here, because Render deletes local files on every deploy.
 
 ## Contact
 
-For any inquiries or feedback, please contact ansh28.dinesh30@gmail.com. 
-
-Thank you for your interest in E-dukaan! Happy coding! 🛒✨
+Ansh Gaur, ansh28.dinesh30@gmail.com
