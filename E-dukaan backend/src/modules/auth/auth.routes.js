@@ -15,7 +15,7 @@ const router = Router();
 
 const REFRESH_COOKIE = 'edk_refresh';
 const OAUTH_COOKIE = 'edk_oauth';
-const cookieOptions = { httpOnly: true, secure: env.isProduction, sameSite: 'lax', path: '/api/v1/auth' };
+const cookieOptions = { httpOnly: true, secure: env.PUBLIC_URL.startsWith('https://'), sameSite: 'lax', path: '/api/v1/auth' };
 
 const setRefreshCookie = (res, token) =>
   res.cookie(REFRESH_COOKIE, token, { ...cookieOptions, maxAge: sessionService.SESSION_MS });

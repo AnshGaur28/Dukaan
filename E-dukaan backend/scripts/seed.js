@@ -1,27 +1,19 @@
 // Fills the shop with the sample products: npm run seed
 // Safe to run again, products that are already there are skipped.
-const path = require('path');
-const { pathToFileURL } = require('url');
 const mongoose = require('mongoose');
 const { connectDb } = require('../src/config/db');
 const { Product } = require('../src/modules/catalog/product.model');
 const { createCategoryPath } = require('../src/modules/catalog/catalog.service');
-
-const DATA_DIR = path.join(__dirname, '../../E-Dukaan frontend/src/customer/assets');
+const sampleData = require('./data/products.json');
 
 const seed = async () => {
   await connectDb();
-  const load = (file) => import(pathToFileURL(path.join(DATA_DIR, file)));
-  const { mens_kurta } = await load('mensKurta.js');
-  const { womens_dress } = await load('womensdress.js');
-  const kurtas = await createCategoryPath({ department: 'Men', group: 'Clothing', name: 'mens_kurta', label: "Men's Kurtas" });
-  const dresses = await createCategoryPath({ department: 'Women', group: 'Clothing', name: 'women_dress', label: "Women's Dresses" });
-
   let added = 0;
-  for (const [category, items] of [[kurtas, mens_kurta], [dresses, womens_dress]]) {
-    for (const { title, description, brand, color, price, discountedPrice, imageUrl, size } of items) {
-      if (await Product.exists({ title, imageUrl })) continue;
-      await Product.create({ title, description, brand, color, price, discountedPrice, imageUrl, sizes: size, category });
+  for (const { category, products } of sampleData) {
+    const { _id } = await createCategoryPath(category);
+    for (const product of products) {
+      if (await Product.exists({ title: product.title, imageUrl: product.imageUrl })) continue;
+      await Product.create({ ...product, category: _id });
       added += 1;
     }
   }

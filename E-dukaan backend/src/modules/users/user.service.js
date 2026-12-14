@@ -26,6 +26,8 @@ const updateProfile = async (user, { firstName, lastName, email }) => {
   return user.save();
 };
 
+const hasPassword = async (userId) => Boolean((await User.findById(userId).select('password')).password);
+
 const changePassword = async (user, sessionId, { currentPassword, newPassword }) => {
   const { password } = await User.findById(user._id).select('+password');
   if (password && !(await bcrypt.compare(currentPassword || '', password))) {
@@ -68,6 +70,7 @@ const setWishlisted = async (user, productId, wishlisted) => {
 
 module.exports = {
   updateProfile,
+  hasPassword,
   changePassword,
   listAddresses,
   addAddress,

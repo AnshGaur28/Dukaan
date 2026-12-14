@@ -32,6 +32,7 @@ const listCategories = async () => {
       $project: {
         name: 1,
         label: 1,
+        group: { $first: '$parent.name' },
         department: { $first: '$department.name' },
         productCount: { $size: '$products' },
         imageUrl: { $first: '$products.imageUrl' },

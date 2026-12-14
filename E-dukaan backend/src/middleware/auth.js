@@ -1,5 +1,6 @@
 const ApiError = require('../lib/apiError');
 const jwt = require('../lib/jwt');
+const Session = require('../modules/auth/session.model');
 const User = require('../modules/users/user.model');
 
 const authenticate = async (req, res, next) => {
@@ -15,10 +16,11 @@ const authenticate = async (req, res, next) => {
     throw ApiError.unauthorized('Your session has expired, please log in again');
   }
 
-  // Loaded on every request, so disabling a user or changing a role works at once.
-  const user = await User.findById(claims.sub);
-  if (!user || user.disabled) {
-    throw ApiError.unauthorized();
+  // Looked up on every request, so a logout, a password reset, a blocked user or
+  // a changed role works at once and not only after the token has expired.
+  const [user, session] = await Promise.all([User.findById(claims.sub), Session.exists({ _id: claims.sid })]);
+  if (!user || user.disabled || !session) {
+    throw ApiError.unauthorized('Your session has expired, please log in again');
   }
   req.user = user;
   req.sessionId = claims.sid;

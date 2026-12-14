@@ -32,6 +32,9 @@ router.patch(
   },
 );
 
+// People who signed up with Google or X have no password yet.
+router.get('/password', async (req, res) => res.json({ isSet: await userService.hasPassword(req.user._id) }));
+
 router.put(
   '/password',
   validate({ body: z.object({ currentPassword: z.string().max(72).optional(), newPassword: password }) }),

@@ -60,8 +60,11 @@ describe('sessions', () => {
   });
 
   test('logout ends the session', async () => {
-    const cookie = getCookie(await login());
+    const response = await login();
+    const cookie = getCookie(response);
+    await t.api('get', '/me', response.body.accessToken).expect(200);
     await t.api('post', '/auth/logout').set('Cookie', cookie).expect(204);
+    await t.api('get', '/me', response.body.accessToken).expect(401);
     await t.api('post', '/auth/refresh').set('Cookie', cookie).expect(401);
   });
 
