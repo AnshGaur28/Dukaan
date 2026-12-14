@@ -79,7 +79,22 @@ The backend tests start a real MongoDB and stand-ins for Razorpay, Google and X,
 ## Deploy it
 
 - **AWS:** [infra/README.md](infra/README.md) sets everything up once. After that, the *Deploy* workflow in GitHub Actions releases a new version.
-- **Render and Vercel:** the API runs on Render and the website on Vercel, which forwards `/api` and `/media` to the API ([vercel.json](E-Dukaan%20frontend/vercel.json)). Run `npm run migrate` before a new version starts. Photos need an S3 bucket here, because Render deletes local files on every deploy.
+- **For free:** see below.
+
+### Put it online for free
+
+The API runs on [Render](https://render.com/docs/free), the website on Vercel and the database on MongoDB Atlas.
+
+1. In Atlas, create a free cluster and a database user, and allow access from everywhere (`0.0.0.0/0`), because free services have no fixed address.
+2. In Render, choose New, Blueprint, and pick this repository. [render.yaml](render.yaml) contains the settings. Fill in what it asks for: `MONGO_URI` with the address from Atlas, and the email address and password of the first admin.
+3. In Vercel, import the repository with `E-Dukaan frontend` as the root directory. [vercel.json](E-Dukaan%20frontend/vercel.json) forwards `/api` and `/media` to the address of the Render service, and `PUBLIC_URL` in Render is the address of the website. Change both if yours are different.
+
+Every push to `main` is then released once its checks pass. Good to know:
+
+- The API sleeps after 15 minutes without visitors, and the next visit takes about a minute.
+- Emails are only written to the log, so nobody can reset a forgotten password yet.
+- Uploaded photos are lost when the API restarts. Set `UPLOADS_BUCKET` and the AWS access to keep them in S3.
+- Add the `RAZORPAY_*`, `GOOGLE_*` and `X_*` settings in Render to switch these features on.
 
 ## Contact
 

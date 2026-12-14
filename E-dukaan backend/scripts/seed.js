@@ -1,5 +1,6 @@
 // Fills the shop with the sample products: npm run seed
-// Safe to run again, products that are already there are skipped.
+// Safe to run again, products that are already there are skipped. With
+// --if-empty it only fills a shop that has no products at all.
 const mongoose = require('mongoose');
 const { connectDb } = require('../src/config/db');
 const { Product } = require('../src/modules/catalog/product.model');
@@ -8,6 +9,7 @@ const sampleData = require('./data/products.json');
 
 const seed = async () => {
   await connectDb();
+  if (process.argv.includes('--if-empty') && (await Product.exists({}))) return console.log('The shop already has products');
   let added = 0;
   for (const { category, products } of sampleData) {
     const { _id } = await createCategoryPath(category);
@@ -17,7 +19,7 @@ const seed = async () => {
       added += 1;
     }
   }
-  console.log(`Added ${added} products`);
+  return console.log(`Added ${added} products`);
 };
 
 seed()

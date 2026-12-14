@@ -1,3 +1,5 @@
+const { spawn } = require('node:child_process');
+const path = require('node:path');
 const { test, before, after } = require('node:test');
 const assert = require('node:assert/strict');
 const request = require('supertest');
@@ -88,4 +90,18 @@ test('health checks and unknown addresses', async () => {
   const { body } = await t.api('get', '/nothing').expect(404);
   assert.ok(body.error.requestId);
   await t.api('post', '/auth/login').set('content-type', 'application/json').send('{bad').expect(400);
+});
+
+test('the first admin is created once and keeps a changed password', async () => {
+  const run = (password) =>
+    new Promise((resolve) => {
+      const env = { ...process.env, ADMIN_EMAIL: 'Boss@example.com', ADMIN_PASSWORD: password };
+      spawn('node', [path.join(__dirname, '../scripts/createFirstAdmin.js')], { env }).on('close', resolve);
+    });
+  assert.equal(await run('short'), 1);
+  assert.equal(await run('first long password'), 0);
+  assert.equal(await run('another long password'), 0);
+  const login = (password) => t.api('post', '/auth/login').send({ email: 'boss@example.com', password });
+  assert.equal((await login('first long password').expect(200)).body.user.role, 'admin');
+  await login('another long password').expect(401);
 });

@@ -23,6 +23,7 @@ A new version of the whole application: API, website, admin panel and infrastruc
 - Live notifications on the page and order emails.
 - Admin panel with sales, orders, products with photo upload, customers and an activity log.
 - Terraform for AWS (ECS Fargate, CloudFront, S3, SQS, Lambda, SES, Secrets Manager), Docker files, CI and a deploy workflow.
+- `render.yaml` for running the API for free on Render.
 - Tests for the API, the website, the email Lambda and the infrastructure.
 
 ### Changed
