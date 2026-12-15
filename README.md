@@ -2,7 +2,14 @@
 
 [![CI](https://github.com/AnshGaur28/E-dukaan/actions/workflows/ci.yml/badge.svg)](https://github.com/AnshGaur28/E-dukaan/actions/workflows/ci.yml)
 
-An online clothes shop with a customer website, an admin panel and a REST API. Live: https://e-dukaan-bice.vercel.app
+An online clothes shop with a customer website, an admin panel and a REST API.
+
+**Try it: https://e-dukaan-bice.vercel.app**
+
+- Create an account with email or Google, fill a cart and order with cash on delivery. Emails really arrive, though they may land in spam.
+- It runs on free plans (Vercel, Render, MongoDB Atlas, Backblaze B2, Brevo). The API sleeps when nobody uses it, so the first page can take about a minute to load. After that it is fast.
+- Online payment with Razorpay and login with X are built in but switched off on this copy, because both cost money to run.
+- This is a portfolio project: nothing is sold and no parcel is sent.
 
 ![Home page](docs/images/home.png)
 
