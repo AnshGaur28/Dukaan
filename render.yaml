@@ -22,8 +22,10 @@ services:
       # The address of the website, which forwards /api to this service
       - key: PUBLIC_URL
         value: https://e-dukaan-bice.vercel.app
+      # Vercel, Cloudflare and Render's load balancer, plus one more hop inside Render.
+      # Measured: with 3, all visitors looked like a few Vercel addresses.
       - key: TRUST_PROXY
-        value: '3'
+        value: '4'
       - key: JWT_SECRET
         generateValue: true
       # Render asks for these once
