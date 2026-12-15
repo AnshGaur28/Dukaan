@@ -3,6 +3,9 @@
 const mongoose = require('mongoose');
 const { connectDb } = require('../src/config/db');
 const User = require('../src/modules/users/user.model');
+const { Product } = require('../src/modules/catalog/product.model');
+const { Order } = require('../src/modules/orders/order.model');
+const photoMoves = require('./data/photo-moves.json');
 require('../src/app'); // Loads every model
 
 const lowercaseEmails = async () => {
@@ -15,6 +18,19 @@ const lowercaseEmails = async () => {
       await User.updateOne({ _id: user._id }, { $set: { email } });
     }
   }
+};
+
+// The sample products used to show photos from another shop's servers. They
+// now come with the website, and past orders show the same photos.
+const moveSamplePhotos = async () => {
+  let moved = 0;
+  for (const { from, to } of photoMoves) {
+    const main = await Product.updateMany({ imageUrl: from }, { $set: { imageUrl: to } });
+    await Product.updateMany({ images: from }, { $set: { 'images.$[photo]': to } }, { arrayFilters: [{ photo: from }] });
+    await Order.updateMany({ 'items.imageUrl': from }, { $set: { 'items.$[item].imageUrl': to } }, { arrayFilters: [{ 'item.imageUrl': from }] });
+    moved += main.modifiedCount;
+  }
+  if (moved) console.log(`Sample products with new photos: ${moved}`);
 };
 
 const createIndexes = async () => {
@@ -32,6 +48,7 @@ const createIndexes = async () => {
 
 connectDb()
   .then(lowercaseEmails)
+  .then(moveSamplePhotos)
   .then(createIndexes)
   .then(() => console.log('The database is up to date'))
   .catch((error) => {

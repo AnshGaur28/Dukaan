@@ -2,8 +2,11 @@ import { Link } from 'react-router';
 import { Price, Skeleton, Stars } from '../../components/ui';
 import { WishlistButton } from './WishlistButton';
 
-/** Asks the image host of the sample products for the size that is needed. */
-export const imageAt = (url, size) => url.replace(/(flixcart\.com\/image)\/\d+\/\d+\//, `$1/${size}/${size}/`);
+/** The photo to show at about `size` pixels wide. Uploads and sample photos come in 1200 and 400. */
+export const imageAt = (url, size) => (size <= 400 ? url.replace(/-1200\.webp$/, '-400.webp') : url);
+
+/** Lets the browser pick the small photo on narrow screens. */
+const sourcesOf = (url) => (url.endsWith('-1200.webp') ? `${imageAt(url, 400)} 400w, ${url} 1200w` : undefined);
 
 export const ProductCard = ({ product }) => {
   const isSoldOut = product.sizes.every((size) => size.quantity === 0);
@@ -12,6 +15,8 @@ export const ProductCard = ({ product }) => {
       <div className="relative aspect-3/4 overflow-hidden rounded-md bg-mist">
         <img
           src={imageAt(product.imageUrl, 800)}
+          srcSet={sourcesOf(product.imageUrl)}
+          sizes="(min-width: 1024px) 25vw, 50vw"
           alt=""
           loading="lazy"
           className={`size-full object-cover object-top mix-blend-multiply transition-transform duration-300 group-hover:scale-[1.03] ${isSoldOut ? 'opacity-50' : ''}`}

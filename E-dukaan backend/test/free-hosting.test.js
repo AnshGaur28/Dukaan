@@ -40,12 +40,13 @@ test('a failing mail service does not stop a sign-up', async () => {
 
 test('images are stored in the bucket and served under /media', async () => {
   const admin = await t.signUp({ admin: true });
-  const png = Buffer.concat([Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]), Buffer.alloc(64)]);
-  const { body } = await t.api('post', '/admin/images', admin.token).attach('image', png, 'photo.png').expect(201);
+  const photo = await require('sharp')({ create: { width: 800, height: 1000, channels: 3, background: '#e67e22' } }).jpeg().toBuffer();
+  const { body } = await t.api('post', '/admin/images', admin.token).attach('image', photo, 'photo.jpg').expect(201);
   assert.ok(s3.objects.has(`/shop-media${body.url}`));
+  assert.ok(s3.objects.has(`/shop-media${body.url.replace('-1200.webp', '-400.webp')}`));
 
-  const image = await request(t.app).get(body.url).expect(200).expect('content-type', 'image/png').expect('cache-control', /immutable/);
-  assert.deepEqual(image.body, png);
+  const image = await request(t.app).get(body.url).buffer(true).expect(200).expect('content-type', 'image/webp').expect('cache-control', /immutable/);
+  assert.equal(image.body.toString('latin1', 8, 12), 'WEBP');
   await request(t.app).get('/media/products/00000000-0000-0000-0000-000000000000.png').expect(404);
   await request(t.app).get('/media/../package.json').expect(404);
 });

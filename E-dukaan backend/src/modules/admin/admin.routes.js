@@ -16,7 +16,7 @@ const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 5 *
 const search = z.string().trim().max(100).optional().catch(undefined);
 const text = (label, max) => z.string(`${label} is required`).trim().min(1, `${label} is required`).max(max);
 const rupees = (label) => z.number(`${label} is required`).int(`${label} must be in whole rupees`).min(1).max(1_000_000);
-const image = z.string().max(500).regex(/^(https:\/\/|\/media\/)/, 'Use an uploaded image or an https address');
+const image = z.string().max(500).regex(/^(https:\/\/|\/media\/|\/catalog\/)/, 'Use an uploaded image or an https address');
 
 const productBody = z
   .object({
