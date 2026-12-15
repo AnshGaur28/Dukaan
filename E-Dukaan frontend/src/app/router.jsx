@@ -4,6 +4,7 @@ import { Toaster } from 'sonner';
 import ShopLayout from '../components/ShopLayout';
 import { Button, ButtonLink, EmptyState } from '../components/ui';
 import SessionEffects from '../features/auth/SessionEffects';
+import SupportChat from '../features/support/SupportChat';
 import { GuestOnly, RequireLogin } from '../features/auth/guards';
 import HomePage from '../features/catalog/HomePage';
 import ProductListPage from '../features/catalog/ProductListPage';
@@ -19,6 +20,7 @@ const auth = () => import('../features/auth/AuthPages');
 const Root = () => (
   <>
     <SessionEffects />
+    <SupportChat />
     <ScrollRestoration getKey={(location) => location.pathname + location.search} />
     <Outlet />
     <Toaster position="bottom-center" toastOptions={{ classNames: { toast: 'font-sans! text-sm!' } }} />

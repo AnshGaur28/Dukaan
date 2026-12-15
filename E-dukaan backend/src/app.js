@@ -11,6 +11,7 @@ const { isDbReady } = require('./config/db');
 const { apiLimiter } = require('./middleware/rateLimits');
 const { notFound, errorHandler } = require('./middleware/errorHandler');
 const paymentService = require('./modules/payments/payment.service');
+const supportService = require('./modules/support/support.service');
 const { serveImages } = require('./modules/uploads/storage');
 
 const app = express();
@@ -59,12 +60,13 @@ api.use(compression({ filter: (req, res) => !req.path.endsWith('/stream') && com
 api.use(express.json({ limit: '100kb' }));
 api.use(cookieParser());
 
-api.get('/config', (req, res) => res.json({ onlinePayment: env.paymentsEnabled }));
+api.get('/config', (req, res) => res.json({ onlinePayment: env.paymentsEnabled, chat: supportService.publicSettings() }));
 api.use('/auth', require('./modules/auth/auth.routes'));
 api.use('/me', require('./modules/users/user.routes'));
 api.use('/cart', require('./modules/cart/cart.routes'));
 api.use('/orders', require('./modules/orders/order.routes'));
 api.use('/notifications', require('./modules/notifications/notification.routes'));
+api.use('/support', require('./modules/support/support.routes'));
 api.use('/admin', require('./modules/admin/admin.routes'));
 api.use('/products', require('./modules/reviews/review.routes'));
 api.use('/', require('./modules/catalog/catalog.routes'));

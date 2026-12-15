@@ -73,6 +73,12 @@ What can go wrong, and what happens then:
 
 A notification is a document in MongoDB. Every API instance watches the collection with a change stream and passes new documents on to its own browser connections (Server-Sent Events). So it does not matter which instance created it. Emails go to SQS, and a Lambda sends them with SES. A slow mail service never slows down a request, and failed emails end up in a queue that raises an alarm.
 
+## Chat
+
+The bubble in the corner is a script from [Baatein](https://github.com/AnshGaur28/Baatein), a separate application. The shop loads it after the page and works the same without it.
+
+For somebody who is logged in, the API signs a short statement with a secret that only it and Baatein know: the account id, the name and, if it is confirmed, the email address. The page hands it to the bubble. So the team sees who is writing, and nobody can pretend to be another customer. After a logout the bubble forgets the chat. Orders are not shared. The team sees the page somebody wrote from, and looks the order up in the admin panel.
+
 ## Caching
 
 Product pages and lists are public and cached by CloudFront for a short time. Everything else under `/api` is sent with `no-store` and is never cached. Files of the website have a hash in their name and are kept for a year, `index.html` is always checked.

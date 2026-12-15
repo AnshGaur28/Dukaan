@@ -29,6 +29,8 @@ const setup = async (overrides = {}) => {
     RAZORPAY_API_URL: razorpay.url,
     EMAIL_QUEUE_URL: '',
     UPLOADS_BUCKET: '',
+    BAATEIN_KEY: '',
+    BAATEIN_SECRET: '',
     ...overrides,
   });
 

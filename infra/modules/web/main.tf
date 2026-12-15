@@ -24,11 +24,20 @@ variable "hosted_zone_id" {
   default = null
 }
 
+variable "chat_url" {
+  description = "Address of the chat bubble, or null without one."
+  type        = string
+  default     = null
+}
+
 data "aws_caller_identity" "current" {}
 
 locals {
   has_domain = var.domain_name != null
   buckets    = toset(["web", "uploads"])
+
+  # The only other website whose scripts may run in the shop
+  own_and_chat = var.chat_url == null ? "'self'" : "'self' ${var.chat_url}"
 }
 
 resource "aws_s3_bucket" "this" {
@@ -137,10 +146,12 @@ resource "aws_cloudfront_response_headers_policy" "this" {
     content_security_policy {
       content_security_policy = join("; ", [
         "default-src 'self'",
+        "script-src ${local.own_and_chat}",
+        "frame-src ${local.own_and_chat}",
         "img-src 'self' https: data: blob:",
         "style-src 'self' 'unsafe-inline'",
         "font-src 'self' data:",
-        "connect-src 'self'",
+        "connect-src ${local.own_and_chat}",
         "object-src 'none'",
         "base-uri 'self'",
         "form-action 'self'",

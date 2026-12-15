@@ -50,3 +50,10 @@ test('images are stored in the bucket and served under /media', async () => {
   await request(t.app).get('/media/products/00000000-0000-0000-0000-000000000000.png').expect(404);
   await request(t.app).get('/media/../package.json').expect(404);
 });
+
+test('without Baatein there is no chat', async () => {
+  const { body } = await t.api('get', '/config').expect(200);
+  assert.equal(body.chat, null);
+  const { token } = await t.signUp();
+  await t.api('get', '/support/identity', token).expect(404);
+});

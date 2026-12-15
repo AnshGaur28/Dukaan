@@ -6,6 +6,8 @@ import { Button, ConfirmModal, ErrorState, PageLoader } from '../../components/u
 import { getErrorMessage } from '../../lib/errors';
 import { formatDateTime, formatPrice } from '../../lib/format';
 import { useTitle } from '../../lib/hooks';
+import { useShopConfigQuery } from '../catalog/catalogApi';
+import { openChat } from '../support/chat';
 import { OrderFacts, OrderItems, OrderTimeline, StatusBadge } from './OrderParts';
 import { useCancelOrderMutation, useOrderQuery, useStartPaymentMutation } from './orderApi';
 import { CANCELLABLE } from './orderStatus';
@@ -14,6 +16,7 @@ const OrderPage = () => {
   const { id } = useParams();
   const { state } = useLocation();
   const { data: order, error, refetch } = useOrderQuery(id);
+  const { data: config } = useShopConfigQuery();
   const [startPayment, paying] = useStartPaymentMutation();
   const [cancelOrder, cancelling] = useCancelOrderMutation();
   const [isCancelOpen, setCancelOpen] = useState(false);
@@ -72,6 +75,7 @@ const OrderPage = () => {
         </div>
         <div className="grid h-fit gap-4">
           <OrderFacts order={order} />
+          {config?.chat && <Button look="outline" onClick={openChat}>Ask about this order</Button>}
           {CANCELLABLE.includes(order.status) && <Button look="danger" onClick={() => setCancelOpen(true)}>Cancel order</Button>}
         </div>
       </div>
