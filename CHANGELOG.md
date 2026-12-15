@@ -4,6 +4,10 @@ All notable changes to this project. The format follows [Keep a Changelog](https
 
 ## [Unreleased]
 
+### Added
+
+- Customers can chat with the shop, through the bubble of [Baatein](https://github.com/AnshGaur28/Baatein). It knows who is logged in, so the chat follows the account. Set `BAATEIN_KEY` and `BAATEIN_SECRET` to switch it on. On AWS both keys have to be in the secret, empty or not, before the next deployment.
+
 ### Changed
 
 - The shop is now called Dukaan, in the logo, page titles and emails.

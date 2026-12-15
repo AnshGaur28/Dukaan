@@ -7,8 +7,9 @@ import { toast } from 'sonner';
 import { useLogoutMutation } from '../features/auth/authApi';
 import { selectIsReady, selectUser } from '../features/auth/authSlice';
 import { useCart } from '../features/cart/useCart';
-import { useCategoriesQuery } from '../features/catalog/catalogApi';
+import { useCategoriesQuery, useShopConfigQuery } from '../features/catalog/catalogApi';
 import { NotificationBell } from '../features/notifications/NotificationBell';
+import { openChat } from '../features/support/chat';
 import { getErrorMessage } from '../lib/errors';
 import { plural } from '../lib/format';
 import { Logo } from './Logo';
@@ -158,6 +159,7 @@ const Header = () => {
 
 const Footer = () => {
   const { data: categories = [] } = useCategoriesQuery();
+  const { data: config } = useShopConfigQuery();
   const link = 'rounded-sm underline-offset-4 hover:underline';
   return (
     <footer className="mt-20 bg-ink text-white">
@@ -181,10 +183,12 @@ const Footer = () => {
             <li><Link className={link} to="/orders">Orders</Link></li>
             <li><Link className={link} to="/wishlist">Wishlist</Link></li>
             <li><Link className={link} to="/account">Profile and addresses</Link></li>
+            {config?.chat && <li><button type="button" className={link} onClick={openChat}>Chat with us</button></li>}
           </ul>
         </nav>
       </div>
-      <div className="page flex flex-wrap justify-between gap-3 border-t border-white/15 py-5 text-sm text-white/60">
+      {/* The chat bubble stays in the corner, so the last line ends above it */}
+      <div className={`page flex flex-wrap justify-between gap-3 border-t border-white/15 pt-5 text-sm text-white/60 ${config?.chat ? 'pb-24' : 'pb-5'}`}>
         <p>Dukaan, a portfolio project by Ansh Gaur</p>
         <Link className={link} to="/privacy">Privacy policy</Link>
       </div>

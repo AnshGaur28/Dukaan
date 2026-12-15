@@ -7,3 +7,4 @@ from_email  = "you@example.com"
 # hosted_zone_id     = "Z0123456789"
 # min_tasks          = 2
 # enable_nat_gateway = true
+# chat_url           = "https://chat.example.com"

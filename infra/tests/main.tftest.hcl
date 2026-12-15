@@ -108,6 +108,7 @@ run "personal_answers_are_not_cached" {
     lb_dns_name      = "internal-test.ap-south-1.elb.amazonaws.com"
     api_paths        = ["/api/*"]
     cached_api_paths = ["/api/v1/products"]
+    chat_url         = "https://chat.example.com"
   }
 
   assert {
@@ -116,6 +117,13 @@ run "personal_answers_are_not_cached" {
       if behavior.path_pattern == "/api/*"
     ]) == data.aws_cloudfront_cache_policy.disabled.id
     error_message = "CloudFront must not cache the API in general."
+  }
+  assert {
+    condition = strcontains(
+      aws_cloudfront_response_headers_policy.this.security_headers_config[0].content_security_policy[0].content_security_policy,
+      "script-src 'self' https://chat.example.com;"
+    )
+    error_message = "The chat bubble has to be allowed by the content security policy."
   }
   assert {
     condition     = alltrue([for block in aws_s3_bucket_public_access_block.this : block.block_public_policy && block.restrict_public_buckets])

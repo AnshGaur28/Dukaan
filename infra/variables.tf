@@ -79,6 +79,12 @@ variable "enable_nat_gateway" {
   default     = false
 }
 
+variable "chat_url" {
+  description = "Address of Baatein, such as https://chat.example.com, for the chat bubble. It also needs BAATEIN_KEY and BAATEIN_SECRET."
+  type        = string
+  default     = null
+}
+
 variable "monthly_budget_usd" {
   type    = number
   default = 50

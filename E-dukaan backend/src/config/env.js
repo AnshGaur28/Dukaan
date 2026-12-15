@@ -46,6 +46,11 @@ const schema = z.object({
   // The sender. Brevo only sends from addresses that are verified there.
   EMAIL_FROM: optional.pipe(z.email().optional()),
   EMAIL_FROM_NAME: z.string().default('Dukaan'),
+
+  // The chat bubble of Baatein. Key and secret are on its page Admin, Websites.
+  BAATEIN_URL: z.url().default('https://chatapp-support.onrender.com').transform((url) => url.replace(/\/$/, '')),
+  BAATEIN_KEY: optional,
+  BAATEIN_SECRET: optional,
 }).refine((env) => !env.BREVO_API_KEY || env.EMAIL_FROM, { path: ['EMAIL_FROM'], message: 'is needed to send emails with Brevo' });
 
 const result = schema.safeParse(process.env);
@@ -64,4 +69,5 @@ module.exports = {
   googleEnabled: Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET),
   xEnabled: Boolean(env.X_CLIENT_ID && env.X_CLIENT_SECRET),
   paymentsEnabled: Boolean(env.RAZORPAY_KEY_ID && env.RAZORPAY_KEY_SECRET),
+  chatEnabled: Boolean(env.BAATEIN_KEY && env.BAATEIN_SECRET),
 };

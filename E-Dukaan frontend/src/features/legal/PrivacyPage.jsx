@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { Link } from 'react-router';
 
 const CONTACT = 'ansh28.dinesh30@gmail.com';
-const UPDATED = '15 December 2026';
+const UPDATED = '16 December 2026';
 
 const Section = ({ title, children }) => (
   <section className="grid gap-3">
@@ -33,6 +33,7 @@ const PrivacyPage = () => {
             <li><strong>If you log in with Google:</strong> your name, email address and Google account ID. We never see your Google password.</li>
             <li><strong>Addresses</strong> you save for delivery, including the phone number on them.</li>
             <li><strong>What you do in the shop:</strong> cart, wishlist, orders, reviews and the notifications about them.</li>
+            <li><strong>If you chat with us:</strong> your messages and the page you wrote from. When you are logged in, also your name and, once you have confirmed it, your email address. A key in your browser brings the chat back on your next visit.</li>
             <li><strong>Login sessions:</strong> one cookie that keeps you logged in. A visitor's cart is kept only in their own browser.</li>
             <li><strong>Technical logs:</strong> the time, address and result of each request, kept for a short time to find errors and stop abuse.</li>
           </ul>
@@ -53,6 +54,10 @@ const PrivacyPage = () => {
             <li><strong>MongoDB Atlas</strong> stores the database.</li>
             <li><strong>Brevo</strong> sends the emails.</li>
             <li><strong>Backblaze</strong> stores product photos.</li>
+            <li>
+              <strong>Baatein</strong>, also a project by Ansh Gaur, runs the chat and has its{' '}
+              <a className="underline" href="https://chatapp-support.onrender.com/privacy">own privacy policy</a>.
+            </li>
             <li><strong>Google</strong>, only if you choose to log in with it.</li>
           </ul>
         </Section>

@@ -19,7 +19,7 @@ An online clothes shop with a customer website, an admin panel and a REST API.
 
 ## What it does
 
-**Customers** search and filter products, fill a cart before they have an account, log in with email, Google or X, pay on delivery or online with Razorpay, follow their order, cancel it, and review what they received. Order news arrives live on the page and by email.
+**Customers** search and filter products, fill a cart before they have an account, log in with email, Google or X, pay on delivery or online with Razorpay, follow their order, cancel it, and review what they received. Order news arrives live on the page and by email. A chat bubble connects them to the team.
 
 **The shop team** sees sales and stock at a glance, prepares and ships orders, manages products and photos, blocks accounts, and can look up who changed what.
 
@@ -73,7 +73,7 @@ npm install
 npm run dev            # http://localhost:5173
 ```
 
-Google, X, Razorpay and AWS are optional. [.env.example](E-dukaan%20backend/.env.example) explains every setting. Without them the buttons are hidden, customers pay on delivery, emails are written to the log and photos are stored on disk.
+Google, X, Razorpay, the chat and AWS are optional. [.env.example](E-dukaan%20backend/.env.example) explains every setting. Without them the buttons are hidden, customers pay on delivery, emails are written to the log and photos are stored on disk.
 
 ## Test it
 
@@ -106,6 +106,7 @@ Every push to `main` is then released once its checks pass. Good to know:
   | Emails with [Brevo](https://www.brevo.com) | `BREVO_API_KEY`, `EMAIL_FROM` (a sender verified in Brevo) |
   | Photos in [Backblaze B2](https://www.backblaze.com/cloud-storage) | `UPLOADS_BUCKET`, `AWS_REGION`, `AWS_ENDPOINT_URL`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY` |
   | Sign in with Google | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` |
+  | Chat with [Baatein](https://github.com/AnshGaur28/Baatein) | `BAATEIN_KEY`, `BAATEIN_SECRET`, from its page Admin, Websites. `BAATEIN_URL` if you run your own |
 
   Uploaded photos are stored as WebP in two sizes (1200 and 400 pixels wide), so lists load the small one. The sample photos are in [E-Dukaan frontend/public/catalog](E-Dukaan%20frontend/public/catalog) and come from Pexels ([credits](E-Dukaan%20frontend/public/catalog/CREDITS.md)), so they load from Vercel even while the API sleeps.
 

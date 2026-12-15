@@ -21,7 +21,7 @@ module "api" {
   min_tasks      = var.min_tasks
   max_tasks      = var.max_tasks
 
-  environment = {
+  environment = merge({
     NODE_ENV        = "production"
     PORT            = "5454"
     TRUST_PROXY     = "2" # CloudFront and the load balancer
@@ -30,13 +30,14 @@ module "api" {
     AWS_REGION      = var.region
     EMAIL_QUEUE_URL = module.email.queue_url
     UPLOADS_BUCKET  = module.web.uploads_bucket
-  }
+  }, var.chat_url == null ? {} : { BAATEIN_URL = var.chat_url })
 
   secret_keys = [
     "MONGO_URI", "JWT_SECRET",
     "GOOGLE_CLIENT_ID", "GOOGLE_CLIENT_SECRET",
     "X_CLIENT_ID", "X_CLIENT_SECRET",
     "RAZORPAY_KEY_ID", "RAZORPAY_KEY_SECRET", "RAZORPAY_WEBHOOK_SECRET",
+    "BAATEIN_KEY", "BAATEIN_SECRET",
   ]
 
   task_policy_json = data.aws_iam_policy_document.api.json
@@ -67,6 +68,7 @@ module "web" {
   cached_api_paths = ["/api/v1/categories", "/api/v1/products", "/api/v1/products/facets"]
   domain_name      = var.domain_name
   hosted_zone_id   = var.hosted_zone_id
+  chat_url         = var.chat_url
 }
 
 module "email" {
