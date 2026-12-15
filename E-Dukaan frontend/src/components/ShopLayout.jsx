@@ -184,6 +184,10 @@ const Footer = () => {
           </ul>
         </nav>
       </div>
+      <div className="page flex flex-wrap justify-between gap-3 border-t border-white/15 py-5 text-sm text-white/60">
+        <p>E-Dukaan, a portfolio project by Ansh Gaur</p>
+        <Link className={link} to="/privacy">Privacy policy</Link>
+      </div>
     </footer>
   );
 };

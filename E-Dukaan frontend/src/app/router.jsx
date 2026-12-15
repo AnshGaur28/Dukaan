@@ -55,6 +55,7 @@ export const routes = [
           { path: '/forgot-password', element: page(auth, 'ForgotPasswordPage') },
           { path: '/reset-password', element: page(auth, 'ResetPasswordPage') },
           { path: '/verify-email', element: page(auth, 'VerifyEmailPage') },
+          { path: '/privacy', element: page(() => import('../features/legal/PrivacyPage')) },
           {
             element: <RequireLogin />,
             children: [
