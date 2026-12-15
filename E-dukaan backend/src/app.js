@@ -11,7 +11,7 @@ const { isDbReady } = require('./config/db');
 const { apiLimiter } = require('./middleware/rateLimits');
 const { notFound, errorHandler } = require('./middleware/errorHandler');
 const paymentService = require('./modules/payments/payment.service');
-const { LOCAL_DIR } = require('./modules/uploads/storage');
+const { serveImages } = require('./modules/uploads/storage');
 
 const app = express();
 app.set('trust proxy', env.TRUST_PROXY);
@@ -38,7 +38,7 @@ app.use(
 );
 app.use(helmet());
 app.use(cors({ origin: env.PUBLIC_URL, credentials: true }));
-app.use('/media', helmet.crossOriginResourcePolicy({ policy: 'cross-origin' }), express.static(LOCAL_DIR, { index: false, maxAge: '1y', immutable: true }));
+app.use('/media', helmet.crossOriginResourcePolicy({ policy: 'cross-origin' }), serveImages());
 
 const api = express.Router();
 

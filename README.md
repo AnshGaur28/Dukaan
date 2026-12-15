@@ -92,9 +92,15 @@ The API runs on [Render](https://render.com/docs/free), the website on Vercel an
 Every push to `main` is then released once its checks pass. Good to know:
 
 - The API sleeps after 15 minutes without visitors, and the next visit takes about a minute.
-- Emails are only written to the log, so nobody can reset a forgotten password yet.
-- Uploaded photos are lost when the API restarts. Set `UPLOADS_BUCKET` and the AWS access to keep them in S3.
-- Add the `RAZORPAY_*`, `GOOGLE_*` and `X_*` settings in Render to switch these features on.
+- Add these in Render, under Environment, to switch on more. Each one is free:
+
+  | What | Settings |
+  | --- | --- |
+  | Emails with [Brevo](https://www.brevo.com) | `BREVO_API_KEY`, `EMAIL_FROM` (a sender verified in Brevo) |
+  | Photos in [Backblaze B2](https://www.backblaze.com/cloud-storage) | `UPLOADS_BUCKET`, `AWS_REGION`, `AWS_ENDPOINT_URL`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY` |
+  | Sign in with Google | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` |
+
+  Without a bucket, uploaded photos are lost when the API restarts. Online payment (`RAZORPAY_*`) and X (`X_*`) work the same way, but are not free.
 
 ## Contact
 
