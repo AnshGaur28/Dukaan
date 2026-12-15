@@ -15,7 +15,7 @@ variable "region" {
 
 variable "project" {
   type    = string
-  default = "e-dukaan"
+  default = "dukaan"
 }
 
 provider "aws" {

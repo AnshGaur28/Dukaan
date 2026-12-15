@@ -13,7 +13,7 @@ const Section = ({ title, children }) => (
 
 const PrivacyPage = () => {
   useEffect(() => {
-    document.title = 'Privacy policy · E-Dukaan';
+    document.title = 'Privacy policy · Dukaan';
   }, []);
 
   return (
@@ -23,7 +23,7 @@ const PrivacyPage = () => {
 
       <div className="mt-8 grid gap-8 leading-relaxed text-ink/85">
         <p>
-          E-Dukaan is a portfolio project by Ansh Gaur. It works like a real shop, but no goods are sent and no money
+          Dukaan is a portfolio project by Ansh Gaur. It works like a real shop, but no goods are sent and no money
           is taken. This page explains what the shop keeps about you and why.
         </p>
 

@@ -130,7 +130,7 @@ const Header = () => {
     <header className="sticky top-0 z-30 border-b border-line bg-white">
       <div className="page flex h-16 items-center gap-2 sm:gap-4">
         <button type="button" className={`${iconButton} -ml-2 lg:hidden`} onClick={() => setMenuOpen(true)} aria-label="Open menu"><Menu className="size-5" aria-hidden="true" /></button>
-        <Link to="/" className="shrink-0 rounded-md" aria-label="E Dukaan, home"><Logo className="h-7 sm:h-8" /></Link>
+        <Link to="/" className="shrink-0 rounded-md" aria-label="Dukaan, home"><Logo className="h-7 sm:h-8" /></Link>
         <nav className="ml-4 hidden items-center gap-1 lg:flex" aria-label="Categories">
           {categories.slice(0, 5).map((category) => (
             <Link
@@ -185,7 +185,7 @@ const Footer = () => {
         </nav>
       </div>
       <div className="page flex flex-wrap justify-between gap-3 border-t border-white/15 py-5 text-sm text-white/60">
-        <p>E-Dukaan, a portfolio project by Ansh Gaur</p>
+        <p>Dukaan, a portfolio project by Ansh Gaur</p>
         <Link className={link} to="/privacy">Privacy policy</Link>
       </div>
     </footer>

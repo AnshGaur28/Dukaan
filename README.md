@@ -1,6 +1,6 @@
-# E-dukaan
+# Dukaan
 
-[![CI](https://github.com/AnshGaur28/E-dukaan/actions/workflows/ci.yml/badge.svg)](https://github.com/AnshGaur28/E-dukaan/actions/workflows/ci.yml)
+[![CI](https://github.com/AnshGaur28/Dukaan/actions/workflows/ci.yml/badge.svg)](https://github.com/AnshGaur28/Dukaan/actions/workflows/ci.yml)
 
 An online clothes shop with a customer website, an admin panel and a REST API.
 
@@ -61,7 +61,7 @@ docker compose exec api node scripts/makeAdmin.js you@example.com
 ```bash
 cd "E-dukaan backend"
 cp .env.example .env   # Fill in JWT_SECRET. With the Docker database, set
-                       # MONGO_URI=mongodb://127.0.0.1:27017/e-dukaan?directConnection=true
+                       # MONGO_URI=mongodb://127.0.0.1:27017/dukaan?directConnection=true
 npm install
 npm run migrate && npm run seed
 npm run dev            # http://localhost:5454

@@ -1,6 +1,6 @@
 # The whole shop on http://localhost:8080, for trying it out. Not for production:
 # the database has no password and emails only appear in the API log.
-name: e-dukaan
+name: dukaan
 
 services:
   web:
@@ -12,7 +12,7 @@ services:
     build: ./E-dukaan backend
     environment:
       PUBLIC_URL: http://localhost:8080
-      MONGO_URI: mongodb://mongo:27017/e-dukaan?replicaSet=rs0
+      MONGO_URI: mongodb://mongo:27017/dukaan?replicaSet=rs0
       JWT_SECRET: ${JWT_SECRET:-only-for-trying-it-out-on-this-computer}
       TRUST_PROXY: 1
     volumes: [uploads:/app/uploads]
@@ -28,7 +28,7 @@ services:
       mongo: { condition: service_healthy }
 
   # A replica set of one, because orders use transactions. From this computer:
-  # mongodb://127.0.0.1:27017/e-dukaan?directConnection=true
+  # mongodb://127.0.0.1:27017/dukaan?directConnection=true
   mongo:
     image: mongo:8
     command: [--replSet, rs0, --bind_ip_all]

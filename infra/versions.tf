@@ -8,7 +8,7 @@ terraform {
 
   # Bucket and region come from backend.hcl, see README.md
   backend "s3" {
-    key          = "e-dukaan/terraform.tfstate"
+    key          = "dukaan/terraform.tfstate"
     encrypt      = true
     use_lockfile = true
   }
