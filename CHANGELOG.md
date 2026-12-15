@@ -2,6 +2,13 @@
 
 All notable changes to this project. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Changed
+
+- The shop is now called Dukaan, in the logo, page titles and emails.
+- A privacy policy page, linked from the footer.
+
 ## [2.0.0] - 2026-12-15
 
 A new version of the whole application: API, website, admin panel and infrastructure.

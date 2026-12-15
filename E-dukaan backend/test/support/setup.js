@@ -14,7 +14,7 @@ const setup = async (overrides = {}) => {
   ]);
   Object.assign(process.env, {
     NODE_ENV: 'test',
-    MONGO_URI: database.getUri('e-dukaan-test'),
+    MONGO_URI: database.getUri('dukaan-test'),
     JWT_SECRET: 'a-secret-that-is-only-used-by-the-tests',
     PUBLIC_URL: 'http://shop.test',
     GOOGLE_CLIENT_ID: 'google-client',

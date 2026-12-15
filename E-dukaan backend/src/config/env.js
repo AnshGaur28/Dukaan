@@ -45,7 +45,7 @@ const schema = z.object({
   BREVO_API_URL: z.url().default('https://api.brevo.com'),
   // The sender. Brevo only sends from addresses that are verified there.
   EMAIL_FROM: optional.pipe(z.email().optional()),
-  EMAIL_FROM_NAME: z.string().default('E-Dukaan'),
+  EMAIL_FROM_NAME: z.string().default('Dukaan'),
 }).refine((env) => !env.BREVO_API_KEY || env.EMAIL_FROM, { path: ['EMAIL_FROM'], message: 'is needed to send emails with Brevo' });
 
 const result = schema.safeParse(process.env);

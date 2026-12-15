@@ -17,7 +17,7 @@ const startPayment = async (user, orderId) => {
   const link = await razorpay.createPaymentLink({
     amount: order.total * 100, // paise
     currency: 'INR',
-    description: `E-dukaan order ${order.orderNumber}`,
+    description: `Dukaan order ${order.orderNumber}`,
     // Razorpay accepts a reference only once, which also guards against a second link.
     reference_id: order.orderNumber,
     customer: {

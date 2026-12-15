@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 
 export const useTitle = (title) => {
   useEffect(() => {
-    document.title = title ? `${title} | E Dukaan` : 'E Dukaan';
+    document.title = title ? `${title} | Dukaan` : 'Dukaan';
   }, [title]);
 };
 

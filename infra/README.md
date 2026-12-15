@@ -35,7 +35,7 @@ You need Terraform 1.10 or newer, the AWS CLI with a login to your account, and 
 2. In `infra`, create `backend.hcl` with the bucket name from step 1:
 
    ```hcl
-   bucket = "e-dukaan-tfstate-<account id>"
+   bucket = "dukaan-tfstate-<account id>"
    region = "ap-south-1"
    ```
 
@@ -48,7 +48,7 @@ You need Terraform 1.10 or newer, the AWS CLI with a login to your account, and 
 4. Copy `secrets.example.json` to `secrets.json`, fill it in and store it in AWS. Every key has to be there. Leave a value empty to switch that feature off. Delete the file afterwards.
 
    ```bash
-   aws secretsmanager put-secret-value --secret-id e-dukaan-prod --secret-string file://secrets.json
+   aws secretsmanager put-secret-value --secret-id dukaan-prod --secret-string file://secrets.json
    ```
 
 5. In GitHub, open Settings, Environments, create `production` and add the values from `terraform output github_variables` as variables.
@@ -61,7 +61,7 @@ You need Terraform 1.10 or newer, the AWS CLI with a login to your account, and 
 - **Email.** New accounts can only send to confirmed addresses. Ask for production access in the SES console before you open the shop.
 - **Login and payments.** Register `<url>/api/v1/auth/oauth/google/callback`, `<url>/api/v1/auth/oauth/x/callback` and the Razorpay webhook `<url>/api/v1/payments/webhook`.
 - **Changed a secret or an environment variable?** Run the Deploy workflow again. Running tasks keep the old values.
-- **Second environment.** Use another `environment` value and another state key: `terraform init -reconfigure -backend-config=backend.hcl -backend-config="key=e-dukaan/staging.tfstate"`.
+- **Second environment.** Use another `environment` value and another state key: `terraform init -reconfigure -backend-config=backend.hcl -backend-config="key=dukaan/staging.tfstate"`.
 
 ## Check changes without an AWS account
 

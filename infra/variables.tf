@@ -5,7 +5,7 @@ variable "region" {
 
 variable "project" {
   type    = string
-  default = "e-dukaan"
+  default = "dukaan"
 }
 
 variable "environment" {
@@ -31,7 +31,7 @@ variable "from_email" {
 variable "github_repository" {
   description = "Repository that may deploy, as owner/name."
   type        = string
-  default     = "AnshGaur28/E-dukaan"
+  default     = "AnshGaur28/Dukaan"
 }
 
 variable "create_github_oidc_provider" {
