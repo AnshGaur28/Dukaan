@@ -96,3 +96,13 @@ describe('checkout', () => {
     expect(second.checkoutId).toBe(first.checkoutId);
   });
 });
+
+describe('privacy policy', () => {
+  test('is linked from every shop page', async () => {
+    fakeApi(productPage);
+    const { router } = renderApp('/products/p1');
+    await userEvent.click(await screen.findByRole('link', { name: 'Privacy policy' }));
+    expect(await screen.findByRole('heading', { level: 1, name: 'Privacy policy' })).toBeTruthy();
+    expect(router.state.location.pathname).toBe('/privacy');
+  });
+});
