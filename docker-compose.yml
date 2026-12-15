@@ -1,0 +1,52 @@
+# The whole shop on http://localhost:8080, for trying it out. Not for production:
+# the database has no password and emails only appear in the API log.
+name: e-dukaan
+
+services:
+  web:
+    build: ./E-Dukaan frontend
+    ports: ['127.0.0.1:8080:8080']
+    depends_on: [api]
+
+  api: &api
+    build: ./E-dukaan backend
+    environment:
+      PUBLIC_URL: http://localhost:8080
+      MONGO_URI: mongodb://mongo:27017/e-dukaan?replicaSet=rs0
+      JWT_SECRET: ${JWT_SECRET:-only-for-trying-it-out-on-this-computer}
+      TRUST_PROXY: 1
+    volumes: [uploads:/app/uploads]
+    stop_grace_period: 30s
+    depends_on:
+      setup: { condition: service_completed_successfully }
+
+  # Creates the indexes and the sample products, then stops
+  setup:
+    <<: *api
+    command: [sh, -c, node scripts/migrate.js && node scripts/seed.js]
+    depends_on:
+      mongo: { condition: service_healthy }
+
+  # A replica set of one, because orders use transactions. From this computer:
+  # mongodb://127.0.0.1:27017/e-dukaan?directConnection=true
+  mongo:
+    image: mongo:8
+    command: [--replSet, rs0, --bind_ip_all]
+    ports: ['127.0.0.1:27017:27017']
+    volumes: [mongo:/data/db]
+    healthcheck:
+      test:
+        - CMD
+        - mongosh
+        - --quiet
+        - --eval
+        - >-
+          try { rs.status() } catch { rs.initiate({ _id: 'rs0', members: [{ _id: 0, host: 'mongo:27017' }] }) }
+          quit(db.hello().isWritablePrimary ? 0 : 1)
+      interval: 3s
+      timeout: 10s
+      retries: 20
+
+volumes:
+  mongo:
+  uploads:

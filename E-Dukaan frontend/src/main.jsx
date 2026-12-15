@@ -1,17 +1,18 @@
-import React from 'react'
-import ReactDOM from 'react-dom/client'
-import App from './App.jsx'
-import './index.css'
-import { BrowserRouter } from 'react-router-dom'
-import { Provider } from 'react-redux'
-import { store } from './State/store.js'
+import { StrictMode, Suspense } from 'react';
+import { createRoot } from 'react-dom/client';
+import { Provider } from 'react-redux';
+import { RouterProvider } from 'react-router/dom';
+import { createRouter } from './app/router';
+import { createStore } from './app/store';
+import { PageLoader } from './components/ui';
+import './index.css';
 
-ReactDOM.createRoot(document.getElementById('root')).render(
-  <React.StrictMode>
-    <BrowserRouter>
-    <Provider store={store}>
-      <App />
+createRoot(document.getElementById('root')).render(
+  <StrictMode>
+    <Provider store={createStore()}>
+      <Suspense fallback={<PageLoader />}>
+        <RouterProvider router={createRouter()} />
+      </Suspense>
     </Provider>
-    </BrowserRouter>
-  </React.StrictMode>,
-)
+  </StrictMode>,
+);

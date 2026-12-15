@@ -1,0 +1,35 @@
+# The API as a free service on Render, see "Put it online for free" in the
+# README. The website runs on Vercel. The setup for AWS is in infra/.
+services:
+  - type: web
+    name: e-dukaan-api
+    runtime: node
+    plan: free
+    region: singapore
+    rootDir: E-dukaan backend
+    # The free plan has no separate step before a release, so the database is prepared here.
+    buildCommand: >-
+      npm ci --omit=dev && node scripts/migrate.js &&
+      node scripts/seed.js --if-empty && node scripts/createFirstAdmin.js
+    startCommand: node src/server.js
+    healthCheckPath: /healthz
+    autoDeployTrigger: checksPass
+    envVars:
+      - key: NODE_VERSION
+        value: 24.24.0
+      - key: NODE_ENV
+        value: production
+      # The address of the website, which forwards /api to this service
+      - key: PUBLIC_URL
+        value: https://e-dukaan-bice.vercel.app
+      - key: TRUST_PROXY
+        value: '3'
+      - key: JWT_SECRET
+        generateValue: true
+      # Render asks for these once
+      - key: MONGO_URI
+        sync: false
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
