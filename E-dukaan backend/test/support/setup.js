@@ -5,7 +5,7 @@ const request = require('supertest');
 const fakes = require('./fakes');
 
 /** Starts a throwaway database and the fake services, then loads the app. */
-const setup = async () => {
+const setup = async (overrides = {}) => {
   const [database, razorpay, google, x] = await Promise.all([
     MongoMemoryReplSet.create({ replSet: { count: 1 } }),
     fakes.startRazorpay(),
@@ -29,6 +29,7 @@ const setup = async () => {
     RAZORPAY_API_URL: razorpay.url,
     EMAIL_QUEUE_URL: '',
     UPLOADS_BUCKET: '',
+    ...overrides,
   });
 
   const { connectDb } = require('../../src/config/db');

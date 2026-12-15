@@ -37,8 +37,16 @@ const schema = z.object({
   EMAIL_QUEUE_URL: optional,
   // Product images go to this bucket. Without it they are stored in ./uploads.
   UPLOADS_BUCKET: optional,
+  // Another storage service that speaks S3, such as Backblaze B2.
   AWS_ENDPOINT_URL: optional,
-});
+
+  // Without the AWS queue, emails can go straight to Brevo (https://www.brevo.com).
+  BREVO_API_KEY: optional,
+  BREVO_API_URL: z.url().default('https://api.brevo.com'),
+  // The sender. Brevo only sends from addresses that are verified there.
+  EMAIL_FROM: optional.pipe(z.email().optional()),
+  EMAIL_FROM_NAME: z.string().default('E-Dukaan'),
+}).refine((env) => !env.BREVO_API_KEY || env.EMAIL_FROM, { path: ['EMAIL_FROM'], message: 'is needed to send emails with Brevo' });
 
 const result = schema.safeParse(process.env);
 

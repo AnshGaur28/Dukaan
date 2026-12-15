@@ -94,4 +94,40 @@ const startX = async () => {
   return state;
 };
 
-module.exports = { startRazorpay, startGoogle, startX };
+// Keeps objects in memory and answers the few S3 calls the API makes, like Backblaze B2 would.
+const startS3 = () =>
+  new Promise((resolve) => {
+    const objects = new Map();
+    const server = http.createServer(async (req, res) => {
+      const chunks = [];
+      for await (const chunk of req) chunks.push(chunk);
+      const key = decodeURIComponent(new URL(req.url, 'http://fake').pathname);
+      if (req.method === 'PUT') {
+        objects.set(key, { body: Buffer.concat(chunks), type: req.headers['content-type'] });
+        return res.writeHead(200, { etag: '"1"' }).end();
+      }
+      const object = objects.get(key);
+      if (!object) return res.writeHead(404, { 'content-type': 'application/xml' }).end('<Error><Code>NoSuchKey</Code></Error>');
+      return res.writeHead(200, { 'content-type': object.type, 'content-length': object.body.length }).end(object.body);
+    });
+    server.unref();
+    server.listen(0, '127.0.0.1', () => resolve({ objects, url: `http://127.0.0.1:${server.address().port}` }));
+  });
+
+const startBrevo = async () => {
+  const sent = [];
+  const state = { sent, failNext: 0 };
+  const { url } = await listen(({ method, path, headers, body }) => {
+    if (method !== 'POST' || path !== '/v3/smtp/email') return undefined;
+    if (headers['api-key'] !== 'brevo-key') return { status: 401, message: 'Key not found' };
+    if (state.failNext > 0) {
+      state.failNext -= 1;
+      return { status: 502, message: 'Try again' };
+    }
+    sent.push(JSON.parse(body));
+    return { status: 201, messageId: `<${randomUUID()}@brevo>` };
+  });
+  return Object.assign(state, { url });
+};
+
+module.exports = { startRazorpay, startGoogle, startX, startS3, startBrevo };

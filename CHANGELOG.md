@@ -24,6 +24,7 @@ A new version of the whole application: API, website, admin panel and infrastruc
 - Admin panel with sales, orders, products with photo upload, customers and an activity log.
 - Terraform for AWS (ECS Fargate, CloudFront, S3, SQS, Lambda, SES, Secrets Manager), Docker files, CI and a deploy workflow.
 - `render.yaml` for running the API for free on Render.
+- Without AWS, emails can go through Brevo and photos to any storage that speaks S3, such as Backblaze B2.
 - Tests for the API, the website, the email Lambda and the infrastructure.
 
 ### Changed
