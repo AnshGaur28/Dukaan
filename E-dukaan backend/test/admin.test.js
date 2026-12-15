@@ -50,15 +50,24 @@ test('creates, changes, archives and restores a product', async () => {
   assert.deepEqual(audit.items.slice(0, 4).map((entry) => entry.action), ['product.restore', 'product.archive', 'product.update', 'product.create']);
 });
 
-test('stores real images only', async () => {
+test('stores real images only, resized', async () => {
+  const sharp = require('sharp');
   const upload = (content, name) => t.api('post', '/admin/images', admin.token).attach('image', content, name);
-  const png = Buffer.concat([Buffer.from([0x89, 0x50, 0x4e, 0x47]), Buffer.alloc(50)]);
-  const { body } = await upload(png, '../../evil.html').expect(201);
-  assert.match(body.url, /^\/media\/products\/[0-9a-f-]+\.png$/);
-  await request(t.app).get(body.url).expect(200).expect('content-type', 'image/png');
+  const photo = await sharp({ create: { width: 1800, height: 2400, channels: 3, background: '#c0392b' } }).png().toBuffer();
+  const { body } = await upload(photo, '../../evil.html').expect(201);
+  assert.match(body.url, /^\/media\/products\/[0-9a-f-]{36}-1200\.webp$/);
+  const large = await request(t.app).get(body.url).buffer(true).expect(200).expect('content-type', 'image/webp');
+  const small = await request(t.app).get(body.url.replace('-1200.webp', '-400.webp')).buffer(true).expect(200);
+  assert.equal((await sharp(large.body).metadata()).width, 1200);
+  assert.equal((await sharp(small.body).metadata()).width, 400);
+
+  const fakePng = Buffer.concat([Buffer.from([0x89, 0x50, 0x4e, 0x47]), Buffer.alloc(50)]);
+  await upload(fakePng, 'photo.png').expect(400);
   await upload(Buffer.from('<script>alert(1)</script>'), 'photo.png').expect(400);
   await upload(Buffer.alloc(6 * 1024 * 1024), 'big.png').expect(400);
-  await require('fs/promises').rm(require('path').join(__dirname, '../uploads', body.url.replace('/media/', '')));
+  for (const suffix of ['-1200', '-400']) {
+    await require('fs/promises').rm(require('path').join(__dirname, '../uploads', body.url.replace('/media/', '').replace('-1200.webp', `${suffix}.webp`)));
+  }
 });
 
 test('shows sales for the chosen days', async () => {

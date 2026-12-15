@@ -8,6 +8,8 @@ All notable changes to this project. The format follows [Keep a Changelog](https
 
 - The shop is now called Dukaan, in the logo, page titles and emails.
 - A privacy policy page, linked from the footer.
+- New sample photos from Pexels, served with the website. The old ones were loaded from another shop's servers. `npm run migrate` moves existing sample products and past orders to the new photos.
+- Uploaded photos are resized to WebP in two sizes, and location and camera details are removed. Lists show the small size.
 
 ## [2.0.0] - 2026-12-15
 

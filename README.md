@@ -107,6 +107,8 @@ Every push to `main` is then released once its checks pass. Good to know:
   | Photos in [Backblaze B2](https://www.backblaze.com/cloud-storage) | `UPLOADS_BUCKET`, `AWS_REGION`, `AWS_ENDPOINT_URL`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY` |
   | Sign in with Google | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` |
 
+  Uploaded photos are stored as WebP in two sizes (1200 and 400 pixels wide), so lists load the small one. The sample photos are in [E-Dukaan frontend/public/catalog](E-Dukaan%20frontend/public/catalog) and come from Pexels ([credits](E-Dukaan%20frontend/public/catalog/CREDITS.md)), so they load from Vercel even while the API sleeps.
+
   Without a bucket, uploaded photos are lost when the API restarts. Online payment (`RAZORPAY_*`) and X (`X_*`) work the same way, but are not free.
 
 ## Contact
