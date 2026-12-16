@@ -47,6 +47,9 @@ const schema = z.object({
   EMAIL_FROM: optional.pipe(z.email().optional()),
   EMAIL_FROM_NAME: z.string().default('Dukaan'),
 
+  // Errors are also posted to this Slack channel.
+  SLACK_WEBHOOK_URL: optional.pipe(z.url().optional()),
+
   // The chat bubble of Baatein. Key and secret are on its page Admin, Websites.
   BAATEIN_URL: z.url().default('https://chatapp-support.onrender.com').transform((url) => url.replace(/\/$/, '')),
   BAATEIN_KEY: optional,

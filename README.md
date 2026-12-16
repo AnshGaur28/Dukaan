@@ -111,6 +111,7 @@ Every push to `main` is then released once its checks pass. Good to know:
   Uploaded photos are stored as WebP in two sizes (1200 and 400 pixels wide), so lists load the small one. The sample photos are in [E-Dukaan frontend/public/catalog](E-Dukaan%20frontend/public/catalog) and come from Pexels ([credits](E-Dukaan%20frontend/public/catalog/CREDITS.md)), so they load from Vercel even while the API sleeps.
 
   Without a bucket, uploaded photos are lost when the API restarts. Online payment (`RAZORPAY_*`) and X (`X_*`) work the same way, but are not free.
+- Problems can be posted to a Slack channel: errors in the app, at most once an hour each, and the app or its database not answering ([health.yml](.github/workflows/health.yml) looks four times a day). Alerts never contain what people typed. In Slack, create an app with an [incoming webhook](https://docs.slack.dev/messaging/sending-messages-using-incoming-webhooks/) for the channel. Add its address as `SLACK_WEBHOOK_URL` in Render and as a secret in GitHub, under Settings, Secrets and variables, Actions. GitHub also needs the variable `APP_URL` with the address of the shop.
 
 ## Contact
 
