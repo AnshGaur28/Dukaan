@@ -1,4 +1,4 @@
-import { screen, waitFor, within } from '@testing-library/react';
+import { screen, waitFor, within, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, test } from 'vitest';
 import { PRODUCT, USER, fakeApi, renderApp } from './fakeApi';
@@ -89,7 +89,9 @@ describe('checkout', () => {
     expect(screen.getByRole('radio', { name: /Pay online/ }).disabled).toBe(true);
     await userEvent.click(place);
     expect(await screen.findByText('Please try again')).toBeTruthy();
-    await userEvent.click(await screen.findByRole('button', { name: 'Place order' }));
+    // The message can be there a moment before the button works again.
+    await waitFor(() => expect(place.disabled).toBe(false));
+    await userEvent.click(place);
     expect(await screen.findByText(/it is ordered/)).toBeTruthy();
     const [first, second] = calls.filter((call) => call.key === 'POST /orders').map((call) => call.body);
     expect(first).toMatchObject({ addressId: 'a1', paymentMethod: 'cod', expectedTotal: 500 });
