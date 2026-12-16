@@ -2,6 +2,7 @@ const mongoose = require('mongoose');
 const env = require('./config/env');
 const logger = require('./config/logger');
 const { connectDb } = require('./config/db');
+const alerts = require('./lib/alerts');
 const app = require('./app');
 const notificationStream = require('./modules/notifications/notification.stream');
 const paymentService = require('./modules/payments/payment.service');
@@ -37,7 +38,12 @@ const start = async () => {
   process.once('SIGINT', stop);
 };
 
-start().catch((error) => {
-  logger.fatal({ err: error }, 'Could not start the API');
+// Told to Slack before the process ends, which the host then starts again.
+const crash = async (error, message) => {
+  logger.fatal({ err: error }, message);
+  await alerts.settled();
   process.exit(1);
-});
+};
+process.on('uncaughtException', (error) => crash(error, 'Crashed'));
+
+start().catch((error) => crash(error, 'Could not start the API'));
