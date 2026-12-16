@@ -1,4 +1,4 @@
-import { screen, waitFor, within, waitFor } from '@testing-library/react';
+import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, test } from 'vitest';
 import { PRODUCT, USER, fakeApi, renderApp } from './fakeApi';
