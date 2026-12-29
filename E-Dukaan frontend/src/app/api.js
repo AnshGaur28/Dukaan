@@ -1,13 +1,23 @@
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 import { sessionEnded, sessionStarted } from '../features/auth/authSlice';
+import { isAsleep, wakeApi } from './wake';
 
-const request = fetchBaseQuery({
+const send = fetchBaseQuery({
   baseUrl: '/api/v1',
   prepareHeaders: (headers, { getState }) => {
     const { accessToken } = getState().auth;
     if (accessToken) headers.set('Authorization', `Bearer ${accessToken}`);
   },
 });
+
+const request = async (args, store, options) => {
+  const result = await send(args, store, options);
+  if (!isAsleep(result.error)) return result;
+  const awake = await wakeApi();
+  // Only a refused request (429) certainly did nothing, so only that is safe to repeat for changes.
+  const repeatable = (args.method ?? 'GET') === 'GET' || result.error.originalStatus === 429;
+  return awake && repeatable ? send(args, store, options) : result;
+};
 
 let refreshing = null;
 

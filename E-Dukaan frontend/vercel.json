@@ -1,4 +1,5 @@
 {
+  "buildCommand": "VITE_WAKE_URL=https://e-dukaan-api.onrender.com/healthz npm run build",
   "rewrites": [
     { "source": "/api/(.*)", "destination": "https://e-dukaan-api.onrender.com/api/$1" },
     { "source": "/media/(.*)", "destination": "https://e-dukaan-api.onrender.com/media/$1" },
