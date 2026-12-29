@@ -11,7 +11,8 @@ const { saveImage } = require('../uploads/storage');
 const adminService = require('./admin.service');
 
 const router = Router();
-const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 5 * 1024 * 1024, files: 1 } });
+// Vercel accepts requests of up to 4.5 MB.
+const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 4 * 1024 * 1024, files: 1 } });
 
 const search = z.string().trim().max(100).optional().catch(undefined);
 const text = (label, max) => z.string(`${label} is required`).trim().min(1, `${label} is required`).max(max);

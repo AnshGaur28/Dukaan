@@ -10,6 +10,9 @@ const schema = z.object({
   // Number of proxies in front of the app. CloudFront + ALB = 2.
   TRUST_PROXY: z.coerce.number().int().min(0).default(0),
 
+  // Set by Vercel. The API then only runs while it answers requests, see serverless.js.
+  VERCEL: optional,
+
   // Cancels unpaid orders every 5 minutes inside the API. Off in AWS, where a scheduled task does it.
   RUN_JOBS: z.enum(['true', 'false']).default('true').transform((value) => value === 'true'),
 
@@ -66,6 +69,9 @@ const env = result.data;
 module.exports = {
   ...env,
   isProduction: env.NODE_ENV === 'production',
+  isServerless: Boolean(env.VERCEL),
+  // Vercel replaces the header with the visitor's address, so one entry is right there.
+  TRUST_PROXY: env.VERCEL ? 1 : env.TRUST_PROXY,
   googleEnabled: Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET),
   xEnabled: Boolean(env.X_CLIENT_ID && env.X_CLIENT_SECRET),
   paymentsEnabled: Boolean(env.RAZORPAY_KEY_ID && env.RAZORPAY_KEY_SECRET),

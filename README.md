@@ -90,16 +90,19 @@ The backend tests start a real MongoDB and stand-ins for Razorpay, Google and X,
 
 ### Put it online for free
 
-The API runs on [Render](https://render.com/docs/free), the website on Vercel and the database on MongoDB Atlas.
+Website and API run together on [Vercel](https://vercel.com/docs/plans/hobby), the database on MongoDB Atlas. Vercel's free plan is for projects that do not earn money.
 
 1. In Atlas, create a free cluster and a database user, and allow access from everywhere (`0.0.0.0/0`), because free services have no fixed address.
-2. In Render, choose New, Blueprint, and pick this repository. [render.yaml](render.yaml) contains the settings. Fill in what it asks for: `MONGO_URI` with the address from Atlas, and the email address and password of the first admin.
-3. In Vercel, import the repository with `E-Dukaan frontend` as the root directory. [vercel.json](E-Dukaan%20frontend/vercel.json) forwards `/api` and `/media` to the address of the Render service, and `PUBLIC_URL` in Render is the address of the website. Change both if yours are different.
+2. On your computer, fill in `E-dukaan backend/.env` with that database. Then run `npm run migrate`, `npm run seed` and `node scripts/createFirstAdmin.js` in that folder, with `ADMIN_EMAIL` and `ADMIN_PASSWORD` set.
+3. In Vercel, import the repository with `E-Dukaan frontend` as the root directory, and add `MONGO_URI`, `JWT_SECRET` (at least 32 random characters) and `PUBLIC_URL` (the address of the website) under Settings, Environment Variables. [vercel.json](E-Dukaan%20frontend/vercel.json) contains the rest. Change `regions` there if your database is not in Singapore.
 
-Every push to `main` is then released once its checks pass. Good to know:
+Every push to `main` is then released, and every pull request gets an address of its own. Good to know:
 
-- The API sleeps after 15 minutes without visitors, and the next visit takes about a minute.
-- Add these in Render, under Environment, to switch on more. Each one is free:
+- Nothing sleeps for long: the API starts within seconds when a visitor comes.
+- The API only runs while it answers. So the shop asks for new notifications once a minute instead of keeping a connection open, and visits set off the cancelling of unpaid orders.
+- The limit for logins from one address is counted by each running copy of the API.
+- [render.yaml](render.yaml) starts the API on Render instead, where it sleeps after 15 minutes without visitors. For that, let `/api` and `/media` in vercel.json point to its address.
+- Add these in Vercel to switch on more, and deploy again. Each one is free:
 
   | What | Settings |
   | --- | --- |
@@ -108,9 +111,9 @@ Every push to `main` is then released once its checks pass. Good to know:
   | Sign in with Google | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` |
   | Chat with [Baatein](https://github.com/AnshGaur28/Baatein) | `BAATEIN_KEY`, `BAATEIN_SECRET`, from its page Admin, Websites. `BAATEIN_URL` if you run your own |
 
-  Uploaded photos are stored as WebP in two sizes (1200 and 400 pixels wide), so lists load the small one. The sample photos are in [E-Dukaan frontend/public/catalog](E-Dukaan%20frontend/public/catalog) and come from Pexels ([credits](E-Dukaan%20frontend/public/catalog/CREDITS.md)), so they load from Vercel even while the API sleeps.
+  Uploaded photos are stored as WebP in two sizes (1200 and 400 pixels wide), so lists load the small one. The sample photos are in [E-Dukaan frontend/public/catalog](E-Dukaan%20frontend/public/catalog) and come from Pexels ([credits](E-Dukaan%20frontend/public/catalog/CREDITS.md)), so they load without the API.
 
-  Without a bucket, uploaded photos are lost when the API restarts. Online payment (`RAZORPAY_*`) and X (`X_*`) work the same way, but are not free.
+  Without a bucket, photos cannot be uploaded on Vercel. Online payment (`RAZORPAY_*`) and X (`X_*`) work the same way, but are not free.
 
 ## Contact
 
