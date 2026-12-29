@@ -13,5 +13,12 @@ export default defineConfig({
     // no CORS, and the login cookie is a normal first-party cookie.
     proxy: { '/api': API, '/media': API },
   },
-  test: { environment: 'jsdom', globals: true, include: ['test/**/*.test.{js,jsx}'], setupFiles: ['test/setup.js'] },
+  test: {
+    environment: 'jsdom',
+    globals: true,
+    include: ['test/**/*.test.{js,jsx}'],
+    setupFiles: ['test/setup.js'],
+    // Longer than a single wait in test/setup.js, so a failure says what was missing.
+    testTimeout: 15_000,
+  },
 });
