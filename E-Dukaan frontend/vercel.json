@@ -1,8 +1,11 @@
 {
-  "buildCommand": "VITE_WAKE_URL=https://e-dukaan-api.onrender.com/healthz npm run build",
+  "installCommand": "npm ci && npm ci --omit=dev --prefix '../E-dukaan backend'",
+  "buildCommand": "npm run build && if [ \"$VERCEL_ENV\" = production ]; then node '../E-dukaan backend/scripts/migrate.js'; fi",
+  "regions": ["sin1"],
+  "functions": { "api/index.js": { "maxDuration": 60 } },
   "rewrites": [
-    { "source": "/api/(.*)", "destination": "https://e-dukaan-api.onrender.com/api/$1" },
-    { "source": "/media/(.*)", "destination": "https://e-dukaan-api.onrender.com/media/$1" },
+    { "source": "/api/(.*)", "destination": "/api/index" },
+    { "source": "/media/(.*)", "destination": "/api/index" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }

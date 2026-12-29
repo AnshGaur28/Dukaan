@@ -52,7 +52,7 @@ const Images = ({ images, onChange, error }) => {
           </li>
         )}
       </ul>
-      <p className={`mt-2 text-sm ${error ? 'text-brand-deep' : 'text-muted'}`}>{error ?? 'JPEG, PNG or WebP, up to 5 MB each.'}</p>
+      <p className={`mt-2 text-sm ${error ? 'text-brand-deep' : 'text-muted'}`}>{error ?? 'JPEG, PNG or WebP, up to 4 MB each.'}</p>
     </>
   );
 };
