@@ -67,6 +67,7 @@ api.use('/cart', require('./modules/cart/cart.routes'));
 api.use('/orders', require('./modules/orders/order.routes'));
 api.use('/notifications', require('./modules/notifications/notification.routes'));
 api.use('/support', require('./modules/support/support.routes'));
+api.use('/mcp', require('./modules/assistant/assistant.routes'));
 api.use('/admin', require('./modules/admin/admin.routes'));
 api.use('/products', require('./modules/reviews/review.routes'));
 api.use('/', require('./modules/catalog/catalog.routes'));
